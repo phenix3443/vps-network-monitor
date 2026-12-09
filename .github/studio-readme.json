@@ -1,0 +1,12 @@
+{
+  "title": "VPS 访问情况监控工具",
+  "description": "从本地网络实时检测不同 VPS 厂商访问情况的 Python 监控程序。",
+  "navigation": {
+    "快速开始": "#quick-start",
+    "使用方式": "#usage",
+    "开发": "#development",
+    "文档": "#documentation",
+    "问题反馈": "https://github.com/phenix3443/vps-network-monitor/issues"
+  },
+  "badges": []
+}
