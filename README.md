@@ -1,8 +1,26 @@
+<!-- studio-header:start -->
+<div align="center">
+
+<a href="https://github.com/panghuli-studio"><img src="https://avatars.githubusercontent.com/u/314172019?v=4" alt="VPS 访问情况监控工具" width="88" height="88"></a>
+
 # VPS 访问情况监控工具
+
+**从本地网络实时检测不同 VPS 厂商访问情况的 Python 监控程序。**
+
+<a href="#quick-start">快速开始</a> · <a href="#usage">使用方式</a> · <a href="#development">开发</a> · <a href="#documentation">文档</a> · <a href="https://github.com/phenix3443/vps-network-monitor/issues">问题反馈</a>
+
+
+
+</div>
+<!-- studio-header:end -->
+
+<a id="overview"></a>
+
+## 项目介绍
 
 这是一个用于**从本地网络实时检测不同 VPS 厂商访问情况**的 Python 监控程序。
 
-## 功能特点
+### 功能特点
 
 - ✅ **前后端分离**：RESTful API 后端 + 交互式前端地图
 - ✅ **实时地图可视化**：在世界地图上展示 VPS 位置和连接情况
@@ -15,15 +33,24 @@
 - ✅ 使用 Poetry 管理依赖，项目结构规范
 - ✅ Prometheus metrics 支持，便于监控
 
-## 环境要求
+### 注意事项
+
+1. **网络环境**：不同时间段（白天/晚上）的网络表现可能不同，建议多时段测试
+2. **防火墙**：某些 VPS 可能禁 ping，如果测试失败，可能是防火墙设置
+3. **DNS 解析**：使用域名测试时，确保本地 DNS 解析正常
+4. **配置文件**：确保 `config/vps.json` 文件存在且格式正确
+
+<a id="quick-start"></a>
+
+## 快速开始
+
+### 环境要求
 
 - Python 3.12+（推荐使用最新版本）
 - Poetry（用于依赖管理）
 - MTR 工具（可选，用于路径追踪）
   - macOS: `brew install mtr`
   - Linux: `apt-get install mtr` 或 `yum install mtr`
-
-## 快速开始
 
 ### 安装依赖
 
@@ -43,11 +70,13 @@ poetry install
 
 编辑 `config/vps.json` 文件，填入要测试的 VPS IP 地址或域名。
 
-### 使用方式
+<a id="usage"></a>
+
+## 使用方式
 
 项目提供三种使用方式：
 
-#### 1. CLI 工具（测试单个域名或批量测试）
+### 1. CLI 工具（测试单个域名或批量测试）
 
 ```bash
 # 测试单个域名
@@ -60,7 +89,7 @@ poetry run python -m src.cli --config
 # doc/cli.md
 ```
 
-#### 2. Monitor 监控程序（批量监控）
+### 2. Monitor 监控程序（批量监控）
 
 ```bash
 # 单次测试所有配置的 VPS 节点
@@ -73,7 +102,7 @@ poetry run python -m src.monitor
 # doc/monitor.md
 ```
 
-#### 3. Gateway API 服务器（Web 界面）
+### 3. Gateway API 服务器（Web 界面）
 
 ```bash
 # 启动 API 服务器（包含前端）
@@ -101,6 +130,39 @@ make test-once
 make help
 ```
 
+<a id="development"></a>
+
+## 开发
+
+### 开发环境设置
+
+```bash
+# 安装开发依赖
+poetry install --with dev
+
+# 运行代码格式化
+poetry run black src/
+
+# 运行代码检查
+poetry run ruff check src/
+
+# 运行类型检查
+poetry run mypy src/
+```
+
+### 项目结构说明
+
+项目采用模块化设计，每个模块职责单一：
+
+- **tester/** - 测试器模块：提供 ping 和 MTR 测试功能
+- **cli/** - 命令行接口：测试单个域名并输出报告
+- **monitor/** - 监控程序：批量监控所有配置的 VPS 节点
+- **gateway/** - API 网关：提供 RESTful API 和前端界面
+- **log/** - 日志模块：统一的日志配置和管理
+- **metric/** - 指标模块：Prometheus metrics 收集
+- **utils/** - 工具模块：地理位置等通用工具
+- **reports/** - 报告生成：多格式报告生成和可视化
+
 ## 项目结构
 
 ```text
@@ -127,12 +189,6 @@ vps-network-monitor/
 ├── Makefile             # 构建和运行命令
 └── pyproject.toml       # 项目配置
 ```
-
-## 详细文档
-
-- **[CLI 工具文档](doc/cli.md)** - 测试单个域名的命令行工具使用说明
-- **[Monitor 监控程序文档](doc/monitor.md)** - 批量监控所有 VPS 节点的使用说明
-- **[Gateway API 服务器文档](doc/gateway.md)** - Web API 和前端界面的使用说明
 
 ## CI/CD
 
@@ -191,44 +247,31 @@ kubectl get pods -l app=vps-network-monitor
 - `METRICS_PORT` - Metrics 服务端口，默认：8000
 - `LOG_FILE` - 日志文件路径（可选）
 
-## 开发
+<a id="documentation"></a>
 
-### 开发环境设置
+## 详细文档
 
-```bash
-# 安装开发依赖
-poetry install --with dev
+- **[CLI 工具文档](doc/cli.md)** - 测试单个域名的命令行工具使用说明
+- **[Monitor 监控程序文档](doc/monitor.md)** - 批量监控所有 VPS 节点的使用说明
+- **[Gateway API 服务器文档](doc/gateway.md)** - Web API 和前端界面的使用说明
 
-# 运行代码格式化
-poetry run black src/
-
-# 运行代码检查
-poetry run ruff check src/
-
-# 运行类型检查
-poetry run mypy src/
-```
-
-### 项目结构说明
-
-项目采用模块化设计，每个模块职责单一：
-
-- **tester/** - 测试器模块：提供 ping 和 MTR 测试功能
-- **cli/** - 命令行接口：测试单个域名并输出报告
-- **monitor/** - 监控程序：批量监控所有配置的 VPS 节点
-- **gateway/** - API 网关：提供 RESTful API 和前端界面
-- **log/** - 日志模块：统一的日志配置和管理
-- **metric/** - 指标模块：Prometheus metrics 收集
-- **utils/** - 工具模块：地理位置等通用工具
-- **reports/** - 报告生成：多格式报告生成和可视化
-
-## 注意事项
-
-1. **网络环境**：不同时间段（白天/晚上）的网络表现可能不同，建议多时段测试
-2. **防火墙**：某些 VPS 可能禁 ping，如果测试失败，可能是防火墙设置
-3. **DNS 解析**：使用域名测试时，确保本地 DNS 解析正常
-4. **配置文件**：确保 `config/vps.json` 文件存在且格式正确
+<a id="license"></a>
 
 ## 许可证
 
 [根据项目实际情况添加许可证信息]
+
+<a id="support"></a>
+
+## 支持
+
+<!-- studio-support:start -->
+<div align="center">
+
+<a href="https://github.com/sponsors/panghuli-studio"><img src="https://img.shields.io/badge/GitHub-Sponsors-30363d?style=for-the-badge&amp;logo=githubsponsors&amp;logoColor=EA4AAA" alt="GitHub Sponsors" height="28"></a>
+<a href="https://paypal.me/phenix3443"><img src="https://img.shields.io/badge/PayPal-00457C?style=for-the-badge&amp;logo=paypal&amp;logoColor=white" alt="PayPal" height="28"></a>
+<a href="https://panghuli-studio.github.io/.github/sponsor/?open=wechat"><img src="https://img.shields.io/badge/WeChat-07C160?style=for-the-badge&amp;logo=wechat&amp;logoColor=white" alt="WeChat Pay" height="28"></a>
+<a href="https://panghuli-studio.github.io/.github/sponsor/?open=alipay"><img src="https://img.shields.io/badge/Alipay-1677FF?style=for-the-badge&amp;logo=alipay&amp;logoColor=white" alt="Alipay" height="28"></a>
+
+</div>
+<!-- studio-support:end -->
